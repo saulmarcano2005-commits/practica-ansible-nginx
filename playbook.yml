@@ -1,0 +1,20 @@
+---
+- name: Configurar servidor nginx
+  hosts: web
+
+  tasks:
+
+  - name: Instalar nginx
+    package:
+      name: nginx
+      state: present
+
+  - name: Iniciar servicio
+    service:
+      name: nginx
+      state: started
+
+  - name: Copiar pagina web
+    copy:
+      src: index.html
+      dest: /usr/share/nginx/html/index.html
